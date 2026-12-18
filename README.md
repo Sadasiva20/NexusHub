@@ -2,61 +2,64 @@
 
 ## Project Description
 
-A modern, real-time collaborative development environment for developers to work together on various projects. Inspired by Figma and Google Docs, this tool enables multiple developers and content creators to collaborate, preview changes live, and leverage AI-powered optimizations. It includes integrated support for building and managing Storyblok component schemas as a key feature.
+NexusHub is a collaborative developer platform designed to help developers work together in a shared development environment. Inspired by tools like Figma and Google Docs, it combines real-time code editing, collaborative development features, AI-assisted coding support, and live previews.
+
+The platform uses Supabase Realtime to synchronize editor activity between users and integrates Google Gemini through the Vercel AI SDK to provide AI-powered code suggestions and assistance. It also includes Storyblok integration for component schema management, allowing developers to work with structured content and explore collaborative schema development workflows.
 
 ## Goals
 
-- Enable real-time, multi-user editing of component schemas.
-- Provide live preview of schema changes in a simulated front-end.
-- Integrate with Storyblok Management API for seamless import/export and syncing.
-- Offer AI-powered suggestions for schema design and documentation.
-- Support versioning, rollback, and environment management (local/cloud).
-- Deliver an intuitive, accessible UI with dark mode and responsive design.
+- Provide a shared development environment for collaborative code editing.
+- Synchronize code changes and user activity between collaborators in real time.
+- Support AI-assisted code suggestions, explanations, and improvements.
+- Provide a live preview environment for reviewing code changes.
+- Integrate with Storyblok for component schema management.
+- Support common development workflows, including file management, code history, and editing operations.
+- Provide an accessible, responsive interface with a modern development experience.
 
 ## Technologies Used
 
-- **Frontend:** Next.js, React, Tailwind CSS
-- **Realtime Collaboration:** Supabase (managed real-time backend)
-- **Backend/API:** Next.js API routes, Node.js, Storyblok Management API
-- **State Management:** React hooks (expandable to Zustand/Redux)
-- **AI Integration:** Vercel AI SDK with Google Gemini 2.5 Pro for schema suggestions
-- **Other:** TypeScript, ESLint, PostCSS, Vercel (hosting)
+- **Frontend:** Next.js, React, Tailwind CSS, JavaScript
+- **Real-Time Collaboration:** Supabase Realtime
+- **Backend:** Next.js API Routes, Node.js
+- **AI Integration:** Vercel AI SDK, Google Gemini
+- **Content Management Integration:** Storyblok Management API
+- **Development Tools:** ESLint, PostCSS, Git, Vercel
 
 ## Features
 
-### Core Features (MVP)
+### Implemented Features
 
-- Real-time collaborative JSON schema editor
-- Live updates between users via Supabase real-time channels
-- Basic Storyblok API integration for CRUD operations
-- Simple, modern UI with Tailwind CSS
-- AI-powered schema suggestions using Vercel AI SDK
-- Live preview panel for component rendering
-- Schema validation and error highlighting
-- Component list management and selection
-- Undo/redo and local snapshots
+- Collaborative code editor with real-time synchronization through Supabase Realtime.
+- Live collaborator presence and cursor position tracking.
+- AI-assisted code suggestions and development support using Google Gemini.
+- Live preview functionality for reviewing code changes.
+- Code editing operations, including undo/redo and local history management.
+- File management and editor navigation.
+- Storyblok API integration for component management.
 
-### Intermediate Features (Planned/Partial)
+### Partial / In Development
 
-- Versioning and rollback for schemas
-- Authentication (GitHub, anonymous sessions)
+- Expanded schema versioning and rollback capabilities.
+- Additional authentication and user-session management.
+- Enhanced collaborative editing and synchronization.
 
-### Advanced Features (Future)
+### Future Enhancements
 
-- Full AI schema assistant (natural language to schema)
-- React Native live preview
-- VSCode extension and Storyblok plugin integration
+- Natural-language-driven AI development assistance.
+- Advanced multi-user editing and conflict resolution.
+- React Native preview support.
+- VS Code extension and additional Storyblok tooling integrations.
 
 ## Project Structure
 
-```
+```text
 nexushub/
 ├── public/                # Static assets (SVGs, icons)
 ├── components/            # React components (Interface, Feature, Grid, etc.)
 ├── lib/                   # Utility libraries (Supabase client)
 ├── pages/                 # Next.js pages and API routes
 │   ├── api/               # Next.js API routes
-│   ├── ai.js          # Google Gemini API integration for schema suggestions
+│   │   ├── ai.js          # Google Gemini API integration
 │   │   └── storyblok.js   # Storyblok Management API integration
 │   ├── _app.js            # Next.js app component
 │   └── index.js           # Main application page
@@ -75,140 +78,205 @@ nexushub/
 
 ### Prerequisites
 
-- Ensure you have Node.js (version 18 or higher) installed on your system.
-- Create a Storyblok account and set up a space to obtain the necessary API tokens.
-- Install the Storyblok CLI globally if not already done: `npm install -g storyblok-cli`.
+- Node.js version 18 or higher.
+- npm.
+- A Supabase project for real-time collaboration.
+- A Google Generative AI API key for AI-assisted development features.
+
+Storyblok credentials and CLI access are needed only when using the corresponding Storyblok integration and workflows.
 
 ### Setup Instructions
 
-1. **Install dependencies:**
-   Run the following command in the project root to install all required packages:
+#### 1. Clone the Repository
 
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/Sadasiva20/NexusHub.git
+cd NexusHub
+```
 
-2. **Set up environment variables:**
-   Create a `.env.local` file in the project root and add the following variables. Replace the placeholder values with your actual tokens:
+#### 2. Install Dependencies
 
-   ```
-   STORYBLOK_ACCESS_TOKEN=your_storyblok_access_token
-   STORYBLOK_MANAGEMENT_TOKEN=your_management_token
-   STORYBLOK_SPACE_ID=your_space_id
-   STORYBLOK_OAUTH_TOKEN=your_oauth_token
-   GOOGLE_GENERATIVE_AI_API_KEY=your_google_generative_ai_api_key_here  # Required for AI features
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url  # From Supabase dashboard
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key  # From Supabase dashboard
-   ```
+```bash
+npm install
+```
 
-   - `STORYBLOK_ACCESS_TOKEN`: Token for Storyblok Management API to manage components.
-   - `STORYBLOK_MANAGEMENT_TOKEN`: Token for managing components via the API.
-   - `STORYBLOK_SPACE_ID`: Unique ID of your Storyblok space.
-   - `STORYBLOK_OAUTH_TOKEN`: Token for OAuth authentication with Storyblok.
-   - `GOOGLE_GENERATIVE_AI_API_KEY`: API key for Google Generative AI to enable AI-powered suggestions.
+#### 3. Configure Environment Variables
 
-3. **Login to Storyblok CLI:**
-   Authenticate with your Storyblok account using the CLI:
+Create a `.env.local` file in the project root.
 
-   ```bash
-   npm run sb:login
-   ```
+Add the configuration required for the integrations you intend to use:
 
-   Follow the prompts to log in. This step is necessary for syncing and managing schemas.
+```env
+# Google Gemini AI
+GOOGLE_GENERATIVE_AI_API_KEY=your_google_generative_ai_api_key
 
-4. **Start the Next.js frontend:**
-   Launch the development server for the frontend:
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-   ```bash
-   npm run dev
-   ```
+# Storyblok (required for Storyblok integration)
+STORYBLOK_ACCESS_TOKEN=your_storyblok_access_token
+STORYBLOK_MANAGEMENT_TOKEN=your_management_token
+STORYBLOK_SPACE_ID=your_space_id
+STORYBLOK_OAUTH_TOKEN=your_oauth_token
+```
 
-   This will start the server on `http://localhost:3000`. You should see output indicating the server is running.
+**Environment variable descriptions:**
 
-5. **Access the application:**
-   Open your web browser and navigate to:
+- `GOOGLE_GENERATIVE_AI_API_KEY`: API key for Google Generative AI to enable AI-assisted development.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL of your Supabase project.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase anonymous/public key used by the client.
+- `STORYBLOK_ACCESS_TOKEN`: Access token for the Storyblok integration.
+- `STORYBLOK_MANAGEMENT_TOKEN`: Management API token for Storyblok operations.
+- `STORYBLOK_SPACE_ID`: Unique identifier for your Storyblok space.
+- `STORYBLOK_OAUTH_TOKEN`: OAuth token for the corresponding Storyblok workflow.
 
-   ```
-   http://localhost:3000
-   ```
+Do not commit `.env.local` or expose API credentials in source code.
 
-   You should now see the NexusHub interface.
+#### 4. Start the Development Server
 
-6. **Test real-time collaboration:**
-   Open the application in multiple browser windows or tabs to test live schema editing. Changes made in one window should reflect in others in real-time.
+```bash
+npm run dev
+```
+
+The application should be available at:
+
+```text
+http://localhost:3000
+```
+
+#### 5. Test Real-Time Collaboration
+
+Open the application in multiple browser windows or tabs to test collaborative functionality. Changes and collaborator activity should synchronize through Supabase Realtime when the application is correctly configured.
 
 ### Troubleshooting
 
-- For Supabase-related errors, verify your URL and anon key in the `.env.local` file.
-- For Storyblok-related errors, verify your tokens and space ID in the `.env.local` file.
-- If AI features don't work, check that your Google Generative AI API key is valid and has sufficient credits.
-- Run `npm run type-check` to ensure there are no TypeScript errors before starting.
+- **Supabase errors:** Verify the Supabase project URL and anonymous key in `.env.local`.
+- **AI functionality errors:** Verify that the Google Generative AI API key is valid and that the configured model is available.
+- **Storyblok errors:** Verify the Storyblok tokens and space ID.
+- **Dependency errors:** Run `npm install` to ensure the project dependencies are installed.
+- **Type-checking errors:** Run `npm run type-check` if the script is available in the project configuration.
 
-## AI-Powered Schema Suggestions
+## AI-Powered Development Assistance
 
-NexusHub integrates Vercel AI SDK with Google Gemini 2.5 Pro to provide intelligent suggestions for improving your Storyblok component schemas. The AI assistant helps you:
+NexusHub integrates the Vercel AI SDK with Google Gemini to provide AI-assisted development capabilities within the code editor.
 
-- **Optimize schema structure** for better usability and maintainability
-- **Add missing validation** rules and constraints
-- **Improve field configurations** with best practices
-- **Suggest additional fields** that might enhance your component
+The AI integration supports development tasks such as:
 
-### How to Use AI Features
-
-1. **Open the Schema Editor:** Navigate to the main interface where you can edit component schemas
-2. **Click "AI Assist":** Look for the purple "🤖 AI Assist" button in the top-right area of the editor
-3. **Review Suggestions:** The AI will analyze your current schema and provide improvement suggestions in a popup modal
-4. **Apply Changes:** Use the suggestions to enhance your schema structure
+- Explaining code and its functionality.
+- Suggesting code improvements and optimizations.
+- Identifying potential bugs and implementation issues.
+- Generating comments and documentation.
+- Providing suggestions for improving code readability and maintainability.
 
 ### AI Configuration
 
-The AI integration uses Google Gemini 2.5 Pro model through the Google Generative AI API. Make sure you have the required environment variables set up for the AI features to work properly:
+The AI integration uses Google Gemini through the Vercel AI SDK.
 
+Configure the following environment variable in `.env.local`:
+
+```env
+GOOGLE_GENERATIVE_AI_API_KEY=your_google_generative_ai_api_key
 ```
-GOOGLE_GENERATIVE_AI_API_KEY=your_google_generative_ai_api_key_here
-```
 
-## Enhanced Developer Workflows with Storyblok CLI
-
-This project leverages the Storyblok CLI to automate schema management, migrations, and developer productivity.
-
-### CLI Commands
-
-- **Login:** `npm run sb:login` - Authenticate with Storyblok.
-- **Pull Components:** `npm run sb:pull` - Sync local components with Storyblok space.
-- **Push Components:** `npm run sb:push` - Push local changes to Storyblok.
-- **Generate Migration:** `npm run sb:migrate` - Create migration files for schema changes.
-- **Validate Schemas:** `npm run sb:validate` - Validate component schemas.
-- **Sync Schemas:** `npm run sync-schemas` - Pull, type-check, and validate.
-- **Deploy Schemas:** `npm run deploy-schemas` - Validate and push schemas.
-- **Auto Sync:** `npm run auto-sync` - Automated pull, validate, and push.
-
-### Automation and Productivity
-
-- **Automated Testing:** `npm test` - Runs lint, type-check, and tests.
-- **Pre-commit Hooks:** Lint-staged runs on commits for code quality.
-- **Type Checking:** `npm run type-check` - Ensure TypeScript types are correct.
-- **Git Hooks:** Husky ensures code quality before commits.
-
-### Workflow Examples
-
-- **Daily Sync:** Run `npm run sync-schemas` to pull latest changes.
-- **Before Deploy:** Use `npm run deploy-schemas` to validate and push.
-- **New Migration:** `npm run sb:migrate` to generate migration files.
-- **CI/CD:** Integrate `npm run auto-sync` in deployment pipelines.
+The AI functionality requires a valid API key and a properly configured API integration.
 
 ## Storyblok Integration
 
-NexusHub leverages Storyblok as a headless CMS for managing component schemas with real-time collaboration. Storyblok is integrated through its Management API for CRUD operations, React SDK for editable components, and CLI for syncing and migrations. This allows developers to create, edit, and preview component schemas collaboratively in real-time.
+NexusHub includes integration with Storyblok, a headless content management system, for working with component schemas and structured content.
 
-### How Storyblok is Used in the Project
+The integration uses the Storyblok Management API and associated development tools to support component management and schema-related workflows.
 
-- **Configuration:** The `storyblok.config.js` file sets up the connection to your Storyblok space, including tokens and directories for components, stories, and datasources.
-- **API Integration:** The `pages/api/storyblok.js` provides a Next.js API route for managing components via the Storyblok Management API, enabling create, read, update, and delete operations.
-- **Component Structure:** Components like `Page.js` and `Teaser.js` use Storyblok's React SDK to render editable content, allowing for live editing in the Storyblok visual editor.
-- **Real-time Collaboration:** Integrated with Supabase for live updates, enabling multiple users to edit schemas simultaneously.
-- **CLI Tools:** Storyblok CLI commands are used for pulling, pushing, and migrating schemas, streamlining the development workflow.
+### How Storyblok Is Used in the Project
 
+- **Configuration:** The `storyblok.config.js` file configures the connection to a Storyblok space, including relevant tokens and component directories.
+- **API Integration:** The `pages/api/storyblok.js` route provides an interface for Storyblok Management API operations.
+- **Component Structure:** Storyblok-related components can use its React SDK to support editable content and visual editing workflows.
+- **CLI Tools:** Storyblok CLI commands support component synchronization and schema management workflows.
+- **Collaboration:** Supabase Realtime provides the collaboration infrastructure for synchronized editor activity.
 
+### Storyblok Setup
 
+To use the Storyblok integration:
+
+1. Create a Storyblok account.
+2. Set up a Storyblok space.
+3. Obtain the required API credentials.
+4. Configure the Storyblok environment variables in `.env.local`.
+5. Install the Storyblok CLI if the relevant CLI workflows are needed:
+
+```bash
+npm install -g storyblok-cli
+```
+
+6. Authenticate with Storyblok:
+
+```bash
+npm run sb:login
+```
+
+Follow the CLI prompts to authenticate.
+
+## Storyblok Developer Workflows
+
+NexusHub includes documented Storyblok CLI workflows for component management and schema development.
+
+### CLI Commands
+
+The following commands are intended for the corresponding Storyblok workflows:
+
+| Command | Purpose |
+|---|---|
+| `npm run sb:login` | Authenticate with Storyblok. |
+| `npm run sb:pull` | Pull components from a Storyblok space. |
+| `npm run sb:push` | Push local component changes to Storyblok. |
+| `npm run sb:migrate` | Generate migration files for schema changes. |
+| `npm run sb:validate` | Validate component schemas. |
+| `npm run sync-schemas` | Synchronize schemas and run validation checks. |
+| `npm run deploy-schemas` | Validate and push schemas. |
+| `npm run auto-sync` | Run the configured synchronization workflow. |
+
+These commands depend on the corresponding scripts and Storyblok configuration being present in `package.json`.
+
+### Development Quality Checks
+
+The project also documents the following development tools and workflows:
+
+- **Linting:** ESLint for code-quality checks.
+- **Type Checking:** `npm run type-check` for TypeScript checks.
+- **Pre-commit Hooks:** Husky and lint-staged for configured commit-time checks.
+- **Automated Checks:** `npm test` for the checks configured in the project.
+
+### Workflow Examples
+
+**Synchronize Components**
+
+```bash
+npm run sync-schemas
+```
+
+**Validate and Deploy Schemas**
+
+```bash
+npm run deploy-schemas
+```
+
+**Generate a Schema Migration**
+
+```bash
+npm run sb:migrate
+```
+
+The availability and behavior of these workflows depend on the scripts and configuration included in the repository.
+
+## Future Development
+
+Potential improvements for NexusHub include:
+
+- More advanced real-time collaborative editing and conflict resolution.
+- Expanded authentication and user-session management.
+- Improved AI-assisted code suggestions and review workflows.
+- Enhanced schema versioning and rollback capabilities.
+- Additional developer integrations and editor extensions.
+- Expanded testing and validation coverage.
 
